@@ -1,0 +1,17 @@
+{
+  "name": "epigrid",
+  "version": "1.0.0",
+  "description": "Import dữ liệu địa giới hành chính cho EpiGrid.",
+  "scripts": {
+    "import:tinh": "node geojson/import-tinh.js",
+    "import:huyen": "node geojson/import-huyen.js",
+    "import:xa": "node geojson/import-xa.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "mysql2": "^3.17.1",
+    "topojson-client": "^3.1.0",
+    "wellknown": "^0.5.0"
+  },
+  "private": true
+}

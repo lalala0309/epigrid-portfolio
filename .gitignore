@@ -1,0 +1,45 @@
+# Dependencies / generated outputs
+node_modules/
+target/
+dist/
+dist-ssr/
+coverage/
+*.class
+*.jar
+*.war
+
+# Keep Maven Wrapper metadata and wrappers used by each service
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+application-local.properties
+*.jks
+*.p12
+*.pem
+*.key
+secure_keys/
+
+# Logs / crash reports / temporary outputs
+*.log
+hs_err_pid*
+replay_pid*
+log.txt
+*.tmp
+*.bak
+*.swp
+*.zip
+*.rar
+*.sql.gz
+backups/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.iml

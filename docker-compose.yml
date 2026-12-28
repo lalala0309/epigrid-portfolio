@@ -1,0 +1,27 @@
+# Compose hiện có chỉ chạy user-service và frontend; không khởi tạo đủ 5 service.
+services:
+  user-service:
+    build:
+      context: ./backend/user-service
+    container_name: epigrid-user-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: "${EPIGRID_DOCKER_USER_DB_URL:-jdbc:mysql://host.docker.internal:3306/db_nguoi_dung}"
+      EPIGRID_DB_USER: "${EPIGRID_DB_USER:?Set EPIGRID_DB_USER}"
+      EPIGRID_DB_PASSWORD: "${EPIGRID_DB_PASSWORD:?Set EPIGRID_DB_PASSWORD}"
+      EPIGRID_JWT_SECRET: "${EPIGRID_JWT_SECRET:?Set EPIGRID_JWT_SECRET}"
+      EPIGRID_AREA_SERVICE_URL: "${EPIGRID_DOCKER_AREA_SERVICE_URL:-http://host.docker.internal:8082}"
+      EPIGRID_CASE_SERVICE_URL: "${EPIGRID_DOCKER_CASE_SERVICE_URL:-http://host.docker.internal:8084}"
+
+  frontend:
+    build:
+      context: ./frontend/epigrid-ui
+      args:
+        VITE_GATEWAY_URL: "${VITE_GATEWAY_URL:-http://localhost:8080}"
+        VITE_USER_SERVICE_URL: "${VITE_USER_SERVICE_URL:-http://localhost:8081}"
+    container_name: epigrid-ui
+    ports:
+      - "5173:80"
+    depends_on:
+      - user-service

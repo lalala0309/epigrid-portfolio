@@ -1,0 +1,11 @@
+# Mẫu MySQL riêng cho phát triển disease-service (không được gọi từ compose gốc).
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: "${EPIGRID_DEV_MYSQL_DATABASE:-db_dich_benh}"
+      MYSQL_USER: "${EPIGRID_DB_USER:?Set non-root EPIGRID_DB_USER}"
+      MYSQL_PASSWORD: "${EPIGRID_DB_PASSWORD:?Set EPIGRID_DB_PASSWORD}"
+      MYSQL_ROOT_PASSWORD: "${EPIGRID_DEV_MYSQL_ROOT_PASSWORD:?Set EPIGRID_DEV_MYSQL_ROOT_PASSWORD}"
+    ports:
+      - "3306:3306"

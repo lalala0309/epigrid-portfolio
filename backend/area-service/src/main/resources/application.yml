@@ -1,0 +1,22 @@
+# Cấu hình dịch vụ area-service. Cung cấp thông tin xác thực qua môi trường.
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: "${EPIGRID_AREA_DB_URL:jdbc:mysql://localhost:3306/db_khu_vuc}"
+    username: "${EPIGRID_DB_USER}"
+    password: "${EPIGRID_DB_PASSWORD}"
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: "${EPIGRID_SHOW_SQL:false}"
+    properties:
+      hibernate:
+        format_sql: true
+
+geojson:
+  path: "${EPIGRID_GEOJSON_PATH:geojson}"

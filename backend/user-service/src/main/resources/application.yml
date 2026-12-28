@@ -1,0 +1,23 @@
+# Cấu hình dịch vụ user-service. Cung cấp thông tin xác thực qua môi trường.
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: "${EPIGRID_USER_DB_URL:jdbc:mysql://localhost:3306/db_nguoi_dung}"
+    username: "${EPIGRID_DB_USER}"
+    password: "${EPIGRID_DB_PASSWORD}"
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: "${EPIGRID_SHOW_SQL:false}"
+    properties:
+      hibernate:
+        format_sql: true
+
+jwt:
+  secret: "${EPIGRID_JWT_SECRET}"
+  expiration: 86400000
